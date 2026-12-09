@@ -24,11 +24,15 @@ class VectorStore:
 # Global vector store
 vector_store = VectorStore()
 
-def retrieve_documents(query):
+def retrieve_documents(query, threshold=0.35):
     if len(vector_store.texts) == 0:
         return ""
 
     query_embedding = embedder.encode([query]).astype("float32")
-    results, confidence = vector_store.search(query_embedding)
+    results, confidence = vector_store.search(query_embedding, k=3)
+    print(f"Query: {query} | Confidence: {confidence:.4f}")
 
-    return " ".join(results)
+    if confidence < threshold:
+        return ""
+
+    return "\n\n".join(results)

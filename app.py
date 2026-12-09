@@ -13,6 +13,7 @@ import numpy as np
 from rag.retriever import retrieve_documents, vector_store, embedder
 from rag.llm import generate_response
 from utils.file_loader import load_file
+from rag.chunking import chunk_text
 
 
 # --------------------------------------------------
@@ -45,14 +46,17 @@ with st.sidebar:
         accept_multiple_files=True
     )
 
+    if "indexed_files" not in st.session_state:
+        st.session_state.indexed_files = set()
+
     if uploaded_files:
         for file in uploaded_files:
-            content = load_file(file)
-
-            chunks = [content]
-            embeddings = embedder.encode(chunks).astype("float32")
-            vector_store.add(embeddings, chunks)
-
+            if file.name not in st.session_state.indexed_files:
+                content = load_file(file)
+                chunks = chunk_text(content)
+                embeddings = embedder.encode(chunks).astype("float32")
+                vector_store.add(embeddings, chunks)
+                st.session_state.indexed_files.add(file.name)
         st.success(f"{len(uploaded_files)} document(s) uploaded & indexed")
 
     st.markdown("---")
@@ -87,6 +91,8 @@ if user_input:
 
             if vector_store.index.ntotal > 0:
                 context = retrieve_documents(user_input)
+                with st.expander("See retrieved context"):
+                    st.write(context)
                 response = generate_response(user_input, context)
             else:
                 response = generate_response(user_input, context=None)

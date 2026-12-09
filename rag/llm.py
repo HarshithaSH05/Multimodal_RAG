@@ -1,33 +1,26 @@
-from transformers import pipeline
+from google import genai
 
-# Use text-generation instead of text2text-generation
-generator = pipeline(
-    "text-generation",
-    model="google/flan-t5-base"
-)
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 def generate_response(query, context=None):
+    if not context or not context.strip():
+        return "The answer is not present in the uploaded file."
 
-    if context:
-        prompt = f"""
-Use the following context to answer the question.
-If the answer is not in the context, say you don't know.
+    prompt = f"""You are a strict document assistant. Answer the user's question using ONLY the context provided below.
+- Extract the exact facts accurately from the context.
+- Do NOT use outside knowledge or guess anything not in the context.
+- If the answer cannot be found in the context, reply exactly with: "The answer is not present in the uploaded file."
 
 Context:
 {context}
 
 Question:
 {query}
-Answer:
-"""
-    else:
-        prompt = query
 
-    result = generator(
-        prompt,
-        max_length=256,
-        do_sample=True,
-        temperature=0.7
+Answer:"""
+
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt,
     )
-
-    return result[0]["generated_text"]
+    return response.text.strip()
