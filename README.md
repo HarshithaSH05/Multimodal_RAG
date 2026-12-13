@@ -1,84 +1,18 @@
-# InsightForge AI — Multimodal Knowledge Assistant
+# InsightForge
 
-InsightForge is an end-to-end Multimodal Retrieval-Augmented Generation (RAG) system that enables intelligent question answering and document analysis over:
+InsightForge lets you ask questions about your own documents and inspect the passages used to answer them.
 
-Text documents (TXT, PDF)
+## Run locally
 
-Images such as charts, diagrams, and screenshots
+1. Use Python 3.10+ and install dependencies with `pip install -r requirements.txt`.
+2. Set `GEMINI_API_KEY` in your environment.
+3. Start the app with `streamlit run app.py`.
 
-The system goes beyond basic Q&A by generating summaries, insights, comparisons, and study-friendly outputs, making it useful for students, researchers, and professionals.
+Upload PDF, TXT, Markdown, DOCX, or CSV files in the sidebar. Documents and recent search history are kept in memory for the current session; use the sidebar to reopen a previous search and its evidence.
 
-The system integrates:
+## Structure
 
-Document retrieval using embeddings + FAISS
-
-Vision-based image understanding
-
-Insight generation using LLMs
-
-A modern Streamlit interface
-
-## Live Demo
-
-The application is deployed and accessible here:
-
-https://multimodalrag-o29yunathmpfymmuyzbxkb.streamlit.app/
-
-## Features
-
-• Text-based RAG over TXT and PDF documents
-• Multimodal support with image understanding
-• Automatic document insights:
-  - Summary
-  - Key points
-  - Risks
-  - Opportunities
-   • Document comparison to detect changes
-   • Study Mode for simplified learning summaries
-   • Vector similarity retrieval using FAISS
-   • Lightweight reranking for improved relevance
-   • Guardrails for grounded responses
-   • Session-based chat memory
-   • Latency tracking in the UI
-   • Metadata filtering for selective retrieval
-
-
-## Architecture Overview
-
-1. User uploads documents or images.
-2. Documents are parsed and chunked.
-3. Images are converted to semantic text using vision models.
-4. Text chunks are embedded into vectors.
-5. FAISS retrieves relevant context.
-6.Results are reranked.
-7. LLM generates grounded answers and insights.
-
-## Project Structure
-```
-insightforge/
-│
-├── app.py
-├── config.py
-├── requirements.txt
-├── README.md
-│
-├── rag/
-│   ├── __init__.py
-│   ├── chunking.py
-│   ├── embeddings.py
-│   ├── retriever.py
-│   ├── reranker.py
-│   ├── llm.py
-│   ├── vision.py
-│   ├── insight_engine.py
-│   ├── comparison.py
-│   └── study_mode.py
-│
-├── memory/
-│   └── chat_memory.py
-│
-└── utils/
-    ├── pdf_parser.py
-    ├── file_loader.py
-    └── helpers.py
-```
+- `app.py` — Streamlit chat interface
+- `rag/` — chunking, embeddings, retrieval, and answer generation
+- `utils/` — document text extraction
+- `config.py` — embedding model and chunking defaults

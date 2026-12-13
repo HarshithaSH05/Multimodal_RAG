@@ -1,4 +1,4 @@
-import fitz
+import pymupdf as fitz
 
 def extract_pdf_text(file):
     file.seek(0)  # Ensure the file pointer is at the beginning

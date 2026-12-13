@@ -1,8 +1,10 @@
 streamlit
 faiss-cpu
 sentence-transformers
-transformers
 torch
-pypdf
+PyMuPDF
 Pillow
 numpy
+google-genai
+python-docx
+python-dotenv
