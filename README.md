@@ -17,4 +17,4 @@ Upload PDF, TXT, Markdown, DOCX, or CSV files in the sidebar. Documents and rece
 - `utils/` — document text extraction
 - `config.py` — embedding model and chunking defaults
 
-[Open InsightForge](https://InsightForge.streamlit.app)
+[Open InsightForge](https://multimodalrag-cdsssv7v4rfr5r3u8nbw7y.streamlit.app/)
